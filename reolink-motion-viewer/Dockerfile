@@ -1,5 +1,10 @@
-ARG BUILD_FROM
-FROM ${BUILD_FROM}
+FROM ghcr.io/home-assistant/base-python:3.13-alpine3.24
+
+LABEL \
+    org.opencontainers.image.title="Reolink Motion Viewer" \
+    org.opencontainers.image.description="Browse Reolink NVR motion and AI events in Home Assistant" \
+    org.opencontainers.image.source="https://github.com/bassemancoder/ha-reolink-motion-viewer" \
+    org.opencontainers.image.licenses="MIT"
 
 ENV LANG=C.UTF-8 \
     PYTHONUNBUFFERED=1 \

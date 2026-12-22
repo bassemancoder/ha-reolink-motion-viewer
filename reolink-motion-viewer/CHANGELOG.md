@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.45
+
+- Installs and updates now download a ready-made image instead of building one on the
+  Home Assistant device, which is faster and easier on SD cards.
+- Added support for 64-bit Intel/AMD systems (`amd64`) alongside `aarch64`.
+
 ## 0.1.44
 
 - Added audio mute/unmute and playback-speed controls to the video dialog, with
