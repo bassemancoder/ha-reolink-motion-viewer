@@ -32,15 +32,23 @@ previews and inline H.264 clip playback. It runs entirely inside Home Assistant
   of the default 24-hour range, or clear generated thumbnails after confirmation.
 - Dark/light theme that follows your system preference; works in the HA companion app.
 
-## Installation (local add-on)
+## Installation
 
-1. Copy the `reolink-motion-viewer/` folder into your Home Assistant `/addons`
-   directory (via the Samba, Advanced SSH, or File editor add-on).
-2. In Home Assistant go to **Settings → Add-ons → Add-on Store**, then the overflow
-   menu → **Check for updates**. The add-on appears under **Local add-ons**.
-3. Open it and click **Install** (Home Assistant builds the image on the Pi).
-4. Open the **Configuration** tab and fill in the options (see below), then **Save**.
-5. Start the add-on and open the **Motion Viewer** panel from the sidebar.
+1. Add this repository to Home Assistant. Go to **Settings → Apps → Install app**
+   (**Settings → Add-ons → Add-on Store** in older versions), open the menu in the top
+   right, choose **Repositories** and add
+   `https://github.com/bassemancoder/ha-reolink-motion-viewer`.
+2. Open **Reolink Motion Viewer** and select **Install**. Home Assistant downloads a
+   ready-made image for your device.
+3. Open the **Configuration** tab, fill in the options (see below), then **Save**.
+4. Start the add-on and open the **Motion Viewer** panel from the sidebar.
+
+### Running a modified copy
+
+To test your own changes, copy the `reolink-motion-viewer/` folder into Home Assistant's
+`/addons` directory and delete the `image:` line from the copied `config.yaml`. Without
+that line, Home Assistant builds the add-on from your files instead of downloading the
+published image.
 
 ## Configuration
 
