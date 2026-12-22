@@ -1,0 +1,30 @@
+# Ruff configuration for the add-on backend.
+# Rules are chosen to catch real defects (unused names, mutable defaults, shadowing,
+# accidental broad excepts) without fighting the project's deliberate style.
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "W",    # warnings
+    "I",    # import sorting
+    "B",    # bugbear
+    "BLE",  # blind except
+    "C4",   # comprehensions
+    "SIM",  # simplifications
+    "UP",   # pyupgrade
+    "RUF",  # ruff-specific
+]
+# Broad excepts are allowed only where annotated inline with `# noqa: BLE001`, which
+# keeps the reason next to the code instead of hiding it in this file.
+
+[lint.flake8-bugbear]
+# FastAPI declares dependencies as call expressions in argument defaults by design.
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Path",
+    "fastapi.Header",
+]

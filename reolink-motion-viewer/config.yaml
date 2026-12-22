@@ -1,0 +1,45 @@
+name: Reolink Motion Viewer
+version: "0.1.44"
+slug: reolink_motion_viewer
+description: >-
+  Browse Reolink NVR motion/AI events across all cameras with filters,
+  thumbnails and inline H.264 playback. Live fetch, stores nothing.
+url: https://github.com/bassemancoder/ha-reolink-motion-viewer
+arch:
+  - aarch64
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:cctv
+panel_title: Motion Viewer
+host_network: false
+hassio_api: false
+homeassistant_api: false
+options:
+  provider: reolink
+  nvr_host: ""
+  nvr_username: ""
+  nvr_password: ""
+  timezone: ""
+  split_seconds: 60
+  stream: sub
+  background_event_refresh: true
+  background_thumbnail_prefetch: true
+  max_parallel_ffmpeg: 1
+  thumb_cache_max_items: 1000
+  thumb_cache_max_mb: 40
+schema:
+  provider: list(reolink)
+  nvr_host: str
+  nvr_port: port?
+  nvr_use_https: bool?
+  nvr_username: str
+  nvr_password: password
+  timezone: str?
+  split_seconds: int(10,3600)
+  stream: list(sub|main)
+  background_event_refresh: bool
+  background_thumbnail_prefetch: bool
+  max_parallel_ffmpeg: int(1,16)
+  thumb_cache_max_items: int(100,10000)
+  thumb_cache_max_mb: int(10,1024)

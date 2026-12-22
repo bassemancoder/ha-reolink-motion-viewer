@@ -1,0 +1,20 @@
+# --- Python / probe artifacts ---
+**/__pycache__/
+*.pyc
+**/.venv/
+**/.probe/
+
+# --- Node / frontend ---
+**/node_modules/
+**/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Local env / secrets (never commit NVR creds) ---
+.env
+*.local
+**/data/options.json
+
+# --- OS noise ---
+Thumbs.db
+.DS_Store
